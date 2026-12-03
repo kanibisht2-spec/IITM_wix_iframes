@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placements | IITM College of Engineering (Prototype)</title>
+<style>
+:root{--maroon:#7a1230;--maroon-d:#560c22;--gold:#e8b04a;--bg:#faf7f5;--card:#fff;--ink:#241a1d;--mute:#6a5c60;--line:#e6dcdf;--ok:#1d6b45;--warn:#8a5a00;--info:#1f4e8c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110f;--card:#221a1c;--ink:#f3eaec;--mute:#b9a9ae;--line:#3a2d31;--maroon:#a3304f;--ok:#5fd09a;--warn:#f0c264;--info:#7fb2f0}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--maroon)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+header{background:var(--maroon-d);color:#fff;position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.brand{font-weight:700;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.menu-btn{background:none;border:1px solid #ffffff66;color:#fff;border-radius:8px;min-height:44px;min-width:44px;font-size:15px;cursor:pointer}
+nav ul{list-style:none;margin:0;padding:0;display:none}
+nav.open ul{display:block;max-height:70vh;overflow:auto;padding-bottom:10px}
+nav a{display:block;color:#fff;text-decoration:none;padding:10px 4px;min-height:44px;border-left:4px solid transparent}
+nav a[aria-current="page"]{font-weight:700;border-left-color:var(--gold);padding-left:10px}
+@media(min-width:860px){.menu-btn{display:none}nav ul{display:flex!important;gap:2px;max-height:none;padding:0}nav a{padding:16px 9px;font-size:13.5px;border-left:0;border-bottom:3px solid transparent}nav a[aria-current="page"]{border-bottom-color:var(--gold);padding-left:9px}}
+.hero{background:linear-gradient(135deg,var(--maroon-d),var(--maroon));color:#fff;padding:48px 0 56px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 10px;line-height:1.15}
+.hero p{max-width:620px;margin:0 0 22px;opacity:.92;font-size:1.05rem}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;min-height:44px;margin:0 10px 10px 0}
+.btn.p{background:var(--gold);color:#2b1a00}.btn.s{border:2px solid #fff;color:#fff}
+.proto{background:#fff3cd;color:#5c4400;font-size:13px;text-align:center;padding:6px 12px}
+section{padding:40px 0}
+h2{font-size:1.5rem;margin:0 0 6px;color:var(--maroon)}
+.lead{color:var(--mute);margin:0 0 20px;max-width:720px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:2rem;color:var(--mute);line-height:1.1}
+.stat span{font-weight:600}.stat em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:4px}
+.meta{font-size:13px;color:var(--mute);margin-top:14px}
+.note{border-left:4px solid var(--gold);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;margin-top:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.tab[aria-selected="true"]::before,.chip[aria-pressed="true"]::before{content:"\2713  "}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-info{color:var(--info)}.t-mute{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.legend li{display:flex;gap:10px;align-items:flex-start}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--maroon);border-radius:10px;padding:14px}
+ol.steps li::before{content:"Step " counter(s);display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase}
+.notice{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+footer{background:var(--maroon-d);color:#f3e6ea;padding:32px 0;font-size:14px}
+footer a{color:var(--gold)}
+.alt{background:color-mix(in srgb,var(--maroon) 5%,var(--bg))}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto">Prototype for review. Figures, names and dates are placeholders until the Placement Cell supplies verified data.</div>
+
+<header>
+<div class="wrap">
+<div class="bar">
+<div class="brand">IITM College of Engineering<small>Placement</small></div>
+<button class="menu-btn" id="mb" aria-expanded="false" aria-controls="nav-list">Menu</button>
+</div>
+<nav id="nav" aria-label="Placement sections">
+<ul id="nav-list">
+<li><a href="#top" aria-current="page">Overview</a></li>
+<li><a href="#courses">Course placements</a></li>
+<li><a href="#recruiters">Recruiters &amp; roles</a></li>
+<li><a href="#prep">Placement Cell</a></li>
+<li><a href="#stories">Success stories</a></li>
+<li><a href="#notices">Notices &amp; drives</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+<div class="wrap">
+<h1>Placements at IITM College of Engineering</h1>
+<p>Verified outcomes, recruiters and preparation support for BCA, B.Tech and BBA students, parents and hiring partners, all in one place.</p>
+<a class="btn p" href="#courses">View course records</a>
+<a class="btn s" href="#contact">Contact Placement Office</a>
+</div>
+</div>
+
+<section id="outcomes">
+<div class="wrap">
+<h2>Placement outcomes</h2>
+<p class="lead">Choose a course and batch. Each figure shows its year, how it is counted and when it was last updated.</p>
+<div class="tabs" role="group" aria-label="Choose course for outcomes">
+<button class="chip" data-c="BCA" aria-pressed="true">BCA</button>
+<button class="chip" data-c="B.Tech" aria-pressed="false">B.Tech</button>
+<button class="chip" data-c="BBA" aria-pressed="false">BBA</button>
+</div>
+<p id="oc-label" class="meta" style="margin:0 0 12px" aria-live="polite">Showing: BCA, batch 2023–2026</p>
+<div class="grid g4">
+<div class="card stat"><b>&mdash;</b><span>Students eligible</span><em>Awaiting verified data</em></div>
+<div class="card stat"><b>&mdash;</b><span>Students placed</span><em>Each student counted once</em></div>
+<div class="card stat"><b>&mdash;</b><span>Offers received</span><em>Multiple offers counted separately</em></div>
+<div class="card stat"><b>&mdash;</b><span>Companies visited</span><em>Companies that ran a drive</em></div>
+</div>
+<p class="meta">Last updated: <strong>[date pending]</strong> &nbsp;|&nbsp; Data owner: <strong>Placement Cell</strong> &nbsp;|&nbsp; <a href="#contact">Report an error</a></p>
+<div class="note">Package figures and placement percentages are shown only when the Placement Office has verified them and approved publication.</div>
+</div>
+</section>
+
+<section id="courses" class="alt">
+<div class="wrap">
+<h2>Course placements</h2>
+<p class="lead">One layout for every course: batch, status, records and recruiters.</p>
+<div class="tabs" role="tablist" aria-label="Course">
+<button class="tab" role="tab" aria-selected="true" data-t="BCA">BCA</button>
+<button class="tab" role="tab" aria-selected="false" data-t="B.Tech">B.Tech</button>
+<button class="tab" role="tab" aria-selected="false" data-t="BBA">BBA</button>
+</div>
+<div class="card scroll" role="tabpanel" id="panel">
+<table>
+<caption style="text-align:left;font-weight:600;padding-bottom:8px" id="cap">BCA batches</caption>
+<thead><tr><th scope="col">Batch</th><th scope="col">Status</th><th scope="col">Records</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p class="meta" id="links"></p>
+<div class="note">Batch ranges differ between courses because programme durations differ. The graduating year is always shown.</div>
+</div>
+</section>
+
+<section id="recruiters">
+<div class="wrap">
+<h2>Recruiters &amp; roles</h2>
+<p class="lead">Each entry is labelled so that a hiring partner is never confused with an actual placement.</p>
+<div class="grid g3">
+<div class="card"><ul class="legend">
+<li><span class="tag t-info">Recruiter</span><span>A company that has hired IITM students in the stated year.</span></li>
+<li><span class="tag t-warn">Drive</span><span>A company that conducted a campus drive.</span></li>
+</ul></div>
+<div class="card"><ul class="legend">
+<li><span class="tag t-ok">Internship</span><span>A company that offered internships.</span></li>
+<li><span class="tag t-mute">Partner</span><span>An industry partner, not necessarily a hiring company.</span></li>
+</ul></div>
+<div class="card"><strong>Recruiter directory</strong><p style="margin:6px 0 10px;color:var(--mute)">Company, role, offer type and year as separate fields. No personal contact details.</p>
+<a href="https://www.iitm.tech/bca-recruiter">BCA</a> &middot; <a href="https://www.iitm.tech/btech-recruiter">B.Tech</a> &middot; <a href="https://www.iitm.tech/bba-recruiter">BBA</a></div>
+</div>
+</div>
+</section>
+
+<section id="prep" class="alt">
+<div class="wrap">
+<h2>Placement Cell: your preparation journey</h2>
+<p class="lead">The Pre-Placement Programme supports students from orientation to company-specific preparation. Timing can vary by programme.</p>
+<ol class="steps">
+<li><strong>Orientation</strong><br>Understand the placement process and eligibility.</li>
+<li><strong>Aptitude &amp; communication</strong><br>Aptitude practice, group discussions and soft skills.</li>
+<li><strong>Technical preparation</strong><br>Skills aligned to current curricula and employer needs.</li>
+<li><strong>Mock interviews</strong><br>Practice and feedback before real drives.</li>
+<li><strong>Company-specific prep</strong><br>Preparation based on each job description.</li>
+</ol>
+<p class="meta">Last reviewed: <strong>[date pending]</strong> by <strong>Placement Cell</strong> &nbsp;|&nbsp; <a href="https://www.iitm.tech/preplacementprogram">Full programme details</a></p>
+</div>
+</section>
+
+<section id="stories">
+<div class="wrap">
+<h2>Student success stories</h2>
+<p class="lead">Only approved stories with course, batch, role and employer.</p>
+<div class="grid g3">
+<article class="card"><p style="margin-top:0">&ldquo;Short quote about the hiring process or learning, written by the student.&rdquo;</p><p class="meta" style="margin:0">[Student name] &middot; [Course, batch] &middot; [Role] at [Employer]<br><span class="tag t-mute">Sample layout &middot; consent pending</span></p></article>
+<article class="card"><p style="margin-top:0">&ldquo;Second sample story. Each real story is checked against the official placement record.&rdquo;</p><p class="meta" style="margin:0">[Student name] &middot; [Course, batch] &middot; [Role] at [Employer]<br><span class="tag t-mute">Sample layout &middot; consent pending</span></p></article>
+<article class="card"><p style="margin-top:0">&ldquo;Photos include descriptive alt text, and videos include captions.&rdquo;</p><p class="meta" style="margin:0">[Student name] &middot; [Course, batch] &middot; [Role] at [Employer]<br><span class="tag t-mute">Sample layout &middot; consent pending</span></p></article>
+</div>
+</div>
+</section>
+
+<section id="notices" class="alt">
+<div class="wrap">
+<h2>Notices &amp; drives</h2>
+<p class="lead">Upcoming opportunities are kept apart from completed and archived items.</p>
+<div class="tabs" role="group" aria-label="Filter notices by status">
+<button class="chip" data-s="all" aria-pressed="true">All</button>
+<button class="chip" data-s="Upcoming" aria-pressed="false">Upcoming</button>
+<button class="chip" data-s="Completed" aria-pressed="false">Completed</button>
+<button class="chip" data-s="Archived" aria-pressed="false">Archived</button>
+</div>
+<div class="grid" id="nl" aria-live="polite">
+<div class="card notice" data-s="Upcoming"><div><strong>[Company] campus drive</strong><br><span class="meta">[Date] &middot; [Course / batch] &middot; Sample entry</span></div><span class="tag t-ok">Upcoming</span></div>
+<div class="card notice" data-s="Completed"><div><strong>Industrial visit to [Destination]</strong><br><span class="meta">[Date] &middot; [Programme] &middot; Sample entry</span></div><span class="tag t-info">Completed</span></div>
+<div class="card notice" data-s="Archived"><div><strong>[Company] placement drive</strong><br><span class="meta">[Date] &middot; [Course / batch] &middot; Sample entry</span></div><span class="tag t-mute">Archived</span></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<h2>Frequently asked questions</h2>
+<details><summary>What is the difference between &ldquo;students placed&rdquo; and &ldquo;offers&rdquo;?</summary><p>Students placed counts each student once. Offers counts every offer, so one student with two offers adds two offers but one placed student.</p></details>
+<details><summary>Why does the data show a &ldquo;last updated&rdquo; date?</summary><p>So visitors can tell current information from older records. Each page also names the office responsible for it.</p></details>
+<details><summary>How do I report a mistake?</summary><p>Use the contact details below and mention the page and the entry concerned.</p></details>
+</div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+<strong>Placement Office, IITM College of Engineering</strong><br>
+Email: [approved office email] &middot; Phone: [approved number] &middot; Office hours: [to be confirmed]<br><br>
+Data policy: only approved information is published. Page last updated: [date pending]. Data owner: Placement Cell.<br>
+<a href="https://www.iitm.tech/">Back to iitm.tech</a>
+</div>
+</footer>
+
+<script>
+const D={
+ "BCA":{b:["2023–2026","2022–2025","2021–2024"],r:"https://www.iitm.tech/placementrecordbca",p:"https://www.iitm.tech/bcaplacement"},
+ "B.Tech":{b:["2022–2026","2021–2025","2020–2024"],r:"https://www.iitm.tech/btechplacement",p:"https://www.iitm.tech/btechplacement"},
+ "BBA":{b:["2023–2026","2022–2025","2021–2024"],r:"https://www.iitm.tech/bba-placementrecord",p:"https://www.iitm.tech/bcaplacement-1"}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// menu
+const nav=$("#nav"),mb=$("#mb");
+mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"Close":"Menu"};
+$$("#nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");mb.setAttribute("aria-expanded","false");mb.textContent="Menu"}));
+// outcomes selector
+$$("[data-c]").forEach(b=>b.onclick=()=>{
+ $$("[data-c]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ $("#oc-label").textContent="Showing: "+b.dataset.c+", batch "+D[b.dataset.c].b[0];
+});
+// course tabs
+function show(c){
+ $$("[data-t]").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===c));
+ $("#cap").textContent=c+" batches";
+ $("#rows").innerHTML=D[c].b.map(b=>`<tr><th scope="row">${b}</th><td><span class="tag t-warn">Status to be confirmed</span></td><td><a href="${D[c].r}">View records</a></td></tr>`).join("");
+ $("#links").innerHTML=`<a href="${D[c].p}">${c} placement page on iitm.tech</a>`;
+}
+$$("[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));
+show("BCA");
+// notice filter
+$$("[data-s]").forEach(b=>{ if(b.classList.contains("chip")) b.onclick=()=>{
+ $$(".chip[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ $$("#nl .card").forEach(c=>c.hidden=!(b.dataset.s==="all"||c.dataset.s===b.dataset.s));
+}});
+</script>
+</body>
+</html>
+```
